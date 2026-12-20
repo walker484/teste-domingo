@@ -1,4 +1,722 @@
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MUNDO EM PALAVRAS</title>
+
+<style>
+:root {
+  --dark:#101820;
+  --gold:#b99552;
+  --paper:#f5f4f0;
+  --line:#dedbd3;
+  --muted:#777;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#fff;
+  color:#171717;
+  font-family:Arial,Helvetica,sans-serif
+}
+
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+
+.topline{height:5px;background:var(--gold)}
+
+header{
+  border-bottom:1px solid var(--line);
+  padding:24px 5%;
+  background:white
+}
+
+.brand{
+  font-family:Georgia,serif;
+  font-size:clamp(30px,5vw,48px);
+  font-weight:bold;
+  letter-spacing:-2px
+}
+
+.tagline{
+  font-size:11px;
+  letter-spacing:3px;
+  color:#777;
+  margin-top:5px
+}
+
+.header-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px
+}
+
+.admin-link{
+  border:1px solid #222;
+  background:white;
+  padding:10px 16px;
+  font-size:11px;
+  letter-spacing:1px
+}
+
+nav{
+  display:flex;
+  gap:30px;
+  padding:16px 5%;
+  border-bottom:1px solid var(--line);
+  overflow-x:auto
+}
+
+nav button{
+  border:0;
+  background:none;
+  font-weight:bold;
+  letter-spacing:1px;
+  font-size:13px;
+  white-space:nowrap
+}
+
+nav button:hover,
+nav button.active{color:#a47c35}
+
+main{
+  max-width:1250px;
+  margin:auto;
+  padding:28px 5%
+}
+
+.kicker{
+  font-size:11px;
+  color:#98743b;
+  font-weight:bold;
+  letter-spacing:2px;
+  text-transform:uppercase
+}
+
+h1,h2,h3{font-family:Georgia,serif}
+
+.lead-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:28px;
+  margin-bottom:38px
+}
+
+.lead-main,.side-story,.story{cursor:pointer}
+
+.lead-main h1{
+  font-size:clamp(30px,4vw,48px);
+  line-height:1.08;
+  margin:12px 0
+}
+
+.lead-main p,
+.side-story p,
+.story p{
+  color:#666;
+  line-height:1.55
+}
+
+.side-story{
+  border-bottom:1px solid var(--line);
+  padding-bottom:18px;
+  margin-bottom:18px
+}
+
+.side-story h2{
+  font-size:23px;
+  line-height:1.2;
+  margin:8px 0
+}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-top:3px solid #171717;
+  padding-top:12px;
+  margin:35px 0 20px
+}
+
+.section-heading h2{
+  font-size:23px;
+  margin:0
+}
+
+.story-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:22px
+}
+
+.story{
+  border-top:1px solid var(--line);
+  padding-top:12px
+}
+
+.story h3{
+  font-size:19px;
+  line-height:1.2;
+  margin:8px 0
+}
+
+.story p{font-size:13px}
+
+.story-meta{
+  font-size:10px;
+  color:#98743b;
+  font-weight:bold;
+  letter-spacing:1px
+}
+
+.empty{
+  padding:35px 15px;
+  background:var(--paper);
+  color:#666;
+  text-align:center
+}
+
+footer{
+  margin-top:50px;
+  padding:28px 5%;
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  font-size:12px;
+  letter-spacing:1px
+}
+
+.hidden{display:none!important}
+
+#articleView{
+  max-width:850px;
+  margin:auto
+}
+
+#articleView h1{
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.1
+}
+
+.article-content{
+  font-family:Georgia,serif;
+  font-size:19px;
+  line-height:1.8;
+  white-space:pre-wrap
+}
+
+.back-button{
+  border:0;
+  background:none;
+  color:#98743b;
+  padding:15px 0;
+  font-weight:bold
+}
+
+/* IMAGEM PRINCIPAL */
+
+.lead-image{
+  display:block;
+  width:100%;
+  max-height:440px;
+  object-fit:cover;
+  margin:18px 0 25px
+}
+
+/* IMAGENS LATERAIS */
+
+.side-image{
+  display:block;
+  width:100%;
+  height:155px;
+  object-fit:cover;
+  margin:12px 0 20px
+}
+
+/* IMAGENS DOS CARDS */
+
+.story-image{
+  display:block;
+  width:100%;
+  height:170px;
+  object-fit:cover;
+  margin:0 0 20px
+}
+
+/* GALERIA DA MATÉRIA */
+
+.article-gallery{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:24px;
+  margin:30px 0 40px
+}
+
+.article-gallery img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/3;
+  object-fit:cover;
+  margin:0
+}
+
+/* FOTO DE DESTAQUE DENTRO DO ARTIGO */
+
+.article-image{
+  display:block;
+  width:100%;
+  max-height:520px;
+  object-fit:cover;
+  margin:25px 0 30px
+}
+
+/* PAINEL ADMINISTRATIVO */
+
+#adminView{
+  background:var(--paper);
+  min-height:100vh;
+  padding:25px 4%
+}
+
+.admin-wrap{
+  max-width:1100px;
+  margin:auto
+}
+
+.admin-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap
+}
+
+.admin-head h1{font-size:27px}
+
+.panel{
+  background:white;
+  border:1px solid var(--line);
+  padding:22px;
+  margin:20px 0
+}
+
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px
+}
+
+.field{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  margin-bottom:14px
+}
+
+.field label{
+  font-size:12px;
+  font-weight:bold;
+  color:#555
+}
+
+.field input,
+.field textarea,
+.field select{
+  width:100%;
+  padding:12px;
+  border:1px solid #ccc;
+  background:white
+}
+
+.field textarea{
+  min-height:220px;
+  resize:vertical
+}
+
+.field textarea.gallery-input{
+  min-height:130px
+}
+
+.actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:12px
+}
+
+.btn{
+  border:0;
+  padding:12px 17px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:.5px
+}
+
+.primary{background:var(--dark);color:white}
+.gold{background:var(--gold);color:white}
+.light{background:#eee;color:#222}
+.danger{background:#8e3434;color:white}
+
+.doc-row{
+  border-top:1px solid var(--line);
+  padding:15px 0;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center
+}
+
+.doc-row strong{
+  display:block;
+  margin-bottom:5px
+}
+
+.doc-row small{color:#777}
+
+.doc-actions{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap
+}
+
+.doc-actions button{
+  padding:8px 10px;
+  font-size:11px;
+  border:0;
+  background:#eee
+}
+
+.doc-actions .delete-btn{
+  background:#8e3434;
+  color:white;
+  font-weight:bold
+}
+
+#message{
+  padding:10px 0;
+  font-size:13px;
+  color:#8a672d
+}
+
+.login-box{
+  max-width:420px;
+  margin:65px auto;
+  background:white;
+  padding:28px;
+  border:1px solid var(--line)
+}
+
+.status-badge{
+  display:inline-block;
+  padding:7px 12px;
+  border-radius:4px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:.5px;
+  margin-top:8px;
+  line-height:1.5
+}
+
+.status-publicado{background:#d9f0df;color:#176b32}
+.status-rascunho{background:#fff0c9;color:#916000}
+.status-retirado{background:#f5dddd;color:#9b2929}
+.status-pendente{background:#e5e5e5;color:#555}
+
+/* TABLET E CELULAR EM PÉ */
+
+@media(max-width:750px){
+  .lead-grid{grid-template-columns:1fr}
+  .story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .form-grid{grid-template-columns:1fr}
+
+  .doc-row{
+    align-items:flex-start;
+    flex-direction:column
+  }
+
+  nav{gap:20px}
+}
+
+@media(max-width:600px){
+  .article-gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px
+  }
+}
+
+@media(max-width:430px){
+  .story-grid{grid-template-columns:1fr}
+}
+
+/* =========================================
+   VISUAL EDITORIAL INSPIRADO NO ABDUZEEDO
+   TELAS GRANDES
+========================================= */
+
+.lead-image,
+.side-image,
+.story-image,
+.article-gallery img,
+.article-image{
+  transition:transform .35s ease,filter .35s ease;
+}
+
+.lead-main:hover .lead-image,
+.side-story:hover .side-image,
+.story:hover .story-image{
+  filter:brightness(.92);
+}
+
+@media(min-width:1100px){
+  main{
+    max-width:1450px;
+  }
+
+  .lead-grid{
+    grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);
+    gap:35px;
+  }
+
+  .story-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:26px;
+  }
+
+  .story-image{
+    height:210px;
+  }
+
+  .side-image{
+    height:175px;
+  }
+}
+
+/* =========================================
+   CELULAR DEITADO
+========================================= */
+
+@media(orientation:landscape) and (max-height:650px){
+
+  header{
+    padding:14px 4%;
+  }
+
+  .brand{
+    font-size:32px;
+  }
+
+  nav{
+    padding:12px 4%;
+  }
+
+  main{
+    padding:20px 4%;
+  }
+
+  .lead-grid{
+    grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+    gap:20px;
+    align-items:start;
+  }
+
+  .lead-image{
+    max-height:260px;
+  }
+
+  .side-image{
+    height:105px;
+    margin:8px 0 12px;
+  }
+
+  .side-story{
+    padding-bottom:10px;
+    margin-bottom:12px;
+  }
+
+  .side-story h2{
+    font-size:19px;
+  }
+
+  .story-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:18px;
+  }
+
+  .story-image{
+    height:125px;
+  }
+
+  .article-gallery{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:14px;
+  }
+
+  .article-image{
+    max-height:330px;
+  }
+}
+
+/* CELULAR DEITADO COM TELA MAIS BAIXA */
+
+@media(orientation:landscape) and (max-height:450px) and (max-width:950px){
+
+  .lead-grid{
+    grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
+    gap:14px;
+  }
+
+  .lead-main h1{
+    font-size:27px;
+  }
+
+  .lead-image{
+    max-height:190px;
+  }
+
+  .side-image{
+    height:75px;
+  }
+
+  .side-story h2{
+    font-size:16px;
+  }
+
+  .side-story p{
+    font-size:12px;
+  }
+
+  .story-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .story-image{
+    height:115px;
+  }
+
+  .article-gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+/* GARANTE QUE AS IMAGENS NÃO ULTRAPASSEM A TELA */
+
+img{
+  max-width:100%;
+}
+</style>
+</head>
+
+<body>
+<div class="topline"></div>
+
+<!-- PORTAL PÚBLICO -->
+<div id="publicView">
+
+<header>
+  <div class="header-row">
+    <div>
+      <div class="brand">MUNDO EM PALAVRAS</div>
+      <div class="tagline">INFORMAÇÃO • CONHECIMENTO • ANÁLISE</div>
+    </div>
+    <button class="admin-link" onclick="abrirLogin()">ÁREA ADMINISTRATIVA</button>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="mostrarCategoria('TODAS',this)">INÍCIO</button>
+  <button onclick="mostrarCategoria('AGRO',this)">AGRO</button>
+  <button onclick="mostrarCategoria('REDAÇÃO',this)">REDAÇÃO</button>
+  <button onclick="mostrarCategoria('LISTAS',this)">LISTAS</button>
+  <button onclick="mostrarCategoria('MONEY',this)">MONEY</button>
+</nav>
+
+<main id="homeView">
+  <div class="kicker">JORNALISMO E CONHECIMENTO</div>
+  <div id="portalContent">
+    <div class="empty">Carregando publicações...</div>
+  </div>
+</main>
+
+<main id="articleView" class="hidden">
+  <button class="back-button" onclick="voltarInicio()">← VOLTAR AO PORTAL</button>
+  <div id="articleCategory" class="kicker"></div>
+  <h1 id="articleTitle"></h1>
+  <p id="articleSummary"></p>
+  <img id="articleImage" class="article-image hidden" alt="">
+  <div id="articleGallery"></div>
+  <div class="article-content" id="articleText"></div>
+</main>
+
+<footer>MUNDO EM PALAVRAS — CONHECIMENTO QUE TRANSFORMA.</footer>
+</div>
+
+<!-- PAINEL ADMINISTRATIVO -->
+<div id="adminView" class="hidden">
+<div class="admin-wrap">
+
+  <div id="loginPanel" class="login-box">
+    <div class="kicker">MUNDO EM PALAVRAS</div>
+    <h2>Acesso administrativo</h2>
+    <p>Entre com a conta autorizada para administrar os conteúdos.</p>
+
+    <div class="field">
+      <label>E-MAIL</label>
+      <input id="loginEmail" type="email" autocomplete="username">
+    </div>
+
+    <div class="field">
+      <label>SENHA</label>
+      <input id="loginPassword" type="password" autocomplete="current-password">
+    </div>
+
+    <button class="btn primary" style="width:100%" onclick="entrar()">ENTRAR</button>
+    <div id="loginMessage"></div>
+    <button class="back-button" onclick="voltarPortal()">← VOLTAR AO PORTAL</button>
+  </div>
+
+  <div id="dashboard" class="hidden">
+    <div class="admin-head">
+      <div>
+        <div class="kicker">CENTRAL EDITORIAL</div>
+        <h1>Painel administrativo</h1>
+      </div>
+
+      <div class="actions">
+        <button class="btn light" onclick="voltarPortal()">VER PORTAL</button>
+        <button class="btn danger" onclick="sair()">SAIR</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Editor de conteúdo</h2>
+
+      <input type="hidden" id="docId">
+      <input type="hidden" id="publicId">
+
+      <div class="form-grid">
+        <div class="field">
+          <label>TÍTULO</label>
+          <input id="title" placeholder="Título da matéria">
+        </div>
+
+        <div class="field">
+          <label>CATEGORIA</label>
+          <select id="category">
+            <option value="AGRO">AGRO</option>
+            <option value="REDAÇÃO">REDAÇÃO</option>
+            <option value="LISTAS">LISTAS</option>
+            <option value="MONEY">MONEY</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>RESUMO / SUBTÍTULO</label>
         <input id="summary" placeholder="Apresentação breve da matéria">
       </div>
 
@@ -354,4 +1072,541 @@ function renderPortal(){
       </article>
 
       <div>
-        ${laterais.length ? laterais.map(item 
+        ${laterais.length ? laterais.map(item => `
+          <article class="side-story" onclick="abrirMateria('${item.id}')">
+
+            ${imagemMateria(item,"side-image")}
+
+            <div class="story-meta">
+              ${escapar(item.category || "")}
+            </div>
+
+            <h2>${escapar(item.title || "Sem título")}</h2>
+
+            <p>${escapar(item.summary || "")}</p>
+          </article>
+        `).join("") : ""}
+      </div>
+
+    </section>
+
+    <div class="section-heading">
+      <h2>
+        ${categoriaAtual === "TODAS" ? "Últimas publicações" : categoriaAtual}
+      </h2>
+
+      <span class="story-meta">
+        ${lista.length} MATÉRIA(S)
+      </span>
+    </div>
+
+    <section class="story-grid">
+      ${demais.map(item => cardMateria(item)).join("")}
+
+      ${lista.length === 1
+        ? '<div class="empty">Novas matérias serão publicadas em breve.</div>'
+        : ""}
+    </section>
+  `;
+}
+
+/* FILTRO DE CATEGORIAS */
+
+window.mostrarCategoria = (categoria,botao) => {
+  categoriaAtual = categoria;
+
+  document.querySelectorAll("nav button")
+    .forEach(b=>b.classList.remove("active"));
+
+  if(botao) botao.classList.add("active");
+
+  $("homeView").classList.remove("hidden");
+  $("articleView").classList.add("hidden");
+
+  renderPortal();
+};
+
+/* ABRIR MATÉRIA COMPLETA */
+
+window.abrirMateria = id => {
+  const item = publicacoes.find(p=>p.id===id);
+
+  if(!item) return;
+
+  $("homeView").classList.add("hidden");
+  $("articleView").classList.remove("hidden");
+
+  $("articleCategory").textContent = item.category || "";
+  $("articleTitle").textContent = item.title || "";
+  $("articleSummary").textContent = item.summary || "";
+  $("articleText").textContent = item.content || "";
+
+  const imagem=$("articleImage");
+  const url=enderecoImagem(item.imageUrl);
+
+  if(url){
+    imagem.src=url;
+    imagem.alt=item.title || "Imagem da matéria";
+    imagem.classList.remove("hidden");
+  }else{
+    imagem.removeAttribute("src");
+    imagem.alt="";
+    imagem.classList.add("hidden");
+  }
+
+  $("articleGallery").innerHTML = galeriaMateria(item);
+
+  window.scrollTo(0,0);
+};
+
+window.voltarInicio = () => {
+  $("articleView").classList.add("hidden");
+  $("homeView").classList.remove("hidden");
+  window.scrollTo(0,0);
+};
+
+/* PAINEL ADMINISTRATIVO */
+
+window.carregarAdmin = async () => {
+  if(!usuario) return;
+
+  $("adminDocuments").textContent = "Carregando conteúdos...";
+
+  try{
+    const resultado = await getDocs(caminhoPrivado());
+
+    documentosAdmin = resultado.docs.map(d=>({
+      id:d.id,
+      ...d.data()
+    }));
+
+    documentosAdmin.sort((a,b)=>{
+      const ta = a.updatedAt?.seconds || a.createdAt?.seconds || 0;
+      const tb = b.updatedAt?.seconds || b.createdAt?.seconds || 0;
+
+      return tb-ta;
+    });
+
+    renderAdmin();
+
+  }catch(erro){
+    console.error(erro);
+
+    $("adminDocuments").textContent =
+      "Não foi possível carregar os conteúdos. Verifique as regras do Firestore.";
+  }
+};
+
+/* STATUS DOS CONTEÚDOS */
+
+function mostrarStatus(status){
+  const situacoes = {
+    publicado:{
+      classe:"status-publicado",
+      texto:"PUBLICADO — JÁ APARECE NA VITRINE"
+    },
+    rascunho:{
+      classe:"status-rascunho",
+      texto:"RASCUNHO — SALVO, MAS NÃO PUBLICADO"
+    },
+    retirado:{
+      classe:"status-retirado",
+      texto:"RETIRADO — NÃO APARECE MAIS NA VITRINE"
+    }
+  };
+
+  const item=situacoes[status] || {
+    classe:"status-pendente",
+    texto:"PENDENTE — AINDA PRECISA SER CONCLUÍDO"
+  };
+
+  return `
+    <span class="status-badge ${item.classe}">
+      ${item.texto}
+    </span>
+  `;
+}
+
+/* LISTA DE CONTEÚDOS DO PAINEL */
+
+function renderAdmin(){
+  if(!documentosAdmin.length){
+    $("adminDocuments").innerHTML =
+      '<div class="empty">Nenhum conteúdo encontrado na pasta privada.</div>';
+
+    return;
+  }
+
+  $("adminDocuments").innerHTML = documentosAdmin.map(item=>`
+    <div class="doc-row">
+
+      <div>
+        <strong>${escapar(item.title || "Sem título")}</strong>
+
+        <small>${escapar(item.category || "")}</small>
+
+        <div>${mostrarStatus(item.status)}</div>
+      </div>
+
+      <div class="doc-actions">
+        <button onclick="editarMateria('${item.id}')">EDITAR</button>
+        <button onclick="publicarMateria('${item.id}')">PUBLICAR</button>
+        <button onclick="retirarMateria('${item.id}')">RETIRAR</button>
+        <button class="delete-btn" onclick="excluirMateria('${item.id}')">EXCLUIR</button>
+      </div>
+
+    </div>
+  `).join("");
+}
+
+/* NOVO DOCUMENTO */
+
+window.novoDocumento = () => {
+  $("docId").value = "";
+  $("publicId").value = "";
+  $("title").value = "";
+  $("category").value = "AGRO";
+  $("summary").value = "";
+  $("imageUrl").value = "";
+  $("imageUrls").value = "";
+  $("content").value = "";
+
+  avisar("Novo conteúdo.");
+};
+
+/* EDITAR DOCUMENTO */
+
+window.editarMateria = id => {
+  const item = documentosAdmin.find(d=>d.id===id);
+
+  if(!item) return;
+
+  $("docId").value = item.id;
+  $("publicId").value = item.publicId || "";
+  $("title").value = item.title || "";
+  $("category").value = item.category || "AGRO";
+  $("summary").value = item.summary || "";
+  $("imageUrl").value = item.imageUrl || "";
+
+  $("imageUrls").value = Array.isArray(item.imageUrls)
+    ? item.imageUrls
+        .filter(url => enderecoImagem(url) !== enderecoImagem(item.imageUrl || ""))
+        .join("\n")
+    : "";
+
+  $("content").value = item.content || "";
+
+  avisar("Conteúdo original carregado para edição.");
+
+  window.scrollTo(0,0);
+};
+
+/* SALVAR ORIGINAL PRIVADO */
+
+async function salvarOriginal(status){
+  const titulo = $("title").value.trim();
+  const texto = $("content").value.trim();
+
+  if(!titulo || !texto){
+    throw new Error("Informe o título e o conteúdo completo.");
+  }
+
+  const idAtual = $("docId").value;
+
+  const imagemDestaque = enderecoImagem($("imageUrl").value);
+
+  /* A GALERIA GUARDA SOMENTE AS OUTRAS FOTOS.
+     A IMAGEM DE DESTAQUE FICA SEPARADA. */
+
+  const imagensGaleria = $("imageUrls").value
+    .split(/\r?\n/)
+    .map(url => enderecoImagem(url))
+    .filter(Boolean)
+    .filter(url => url !== imagemDestaque);
+
+  const imagensUnicas = [...new Set(imagensGaleria)];
+
+  const dados = {
+    title: titulo,
+    category: $("category").value,
+    summary: $("summary").value.trim(),
+
+    imageUrl: imagemDestaque,
+    imageUrls: imagensUnicas,
+
+    content: texto,
+    status,
+    ownerUid: usuario.uid,
+    updatedAt: serverTimestamp()
+  };
+
+  if(idAtual){
+    await updateDoc(caminhoDocumento(idAtual),dados);
+    return idAtual;
+
+  }else{
+    dados.createdAt = serverTimestamp();
+
+    const novo = await addDoc(caminhoPrivado(),dados);
+
+    $("docId").value = novo.id;
+
+    return novo.id;
+  }
+}
+
+/* PUBLICAR CÓPIA PÚBLICA */
+
+async function publicarOriginal(idPrivado){
+  const referenciaPrivada = caminhoDocumento(idPrivado);
+
+  const snapshot = await getDoc(referenciaPrivada);
+
+  if(!snapshot.exists()){
+    throw new Error("Documento original não encontrado.");
+  }
+
+  const original = snapshot.data();
+
+  const imagemDestaque = enderecoImagem(original.imageUrl || "");
+
+  const imagensGaleria = Array.isArray(original.imageUrls)
+    ? original.imageUrls
+        .map(url => enderecoImagem(url))
+        .filter(Boolean)
+        .filter(url => url !== imagemDestaque)
+    : [];
+
+  const copiaPublica = {
+    title: original.title || "",
+    category: original.category || "",
+    summary: original.summary || "",
+
+    imageUrl: imagemDestaque,
+
+    imageUrls: [...new Set(imagensGaleria)],
+
+    content: original.content || "",
+    status: "publicado",
+    ownerUid: usuario.uid,
+    publishedAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  };
+
+  let idPublico = original.publicId || "";
+
+  if(idPublico){
+
+    await setDoc(
+      doc(db,"publicacoes",idPublico),
+      copiaPublica,
+      {merge:true}
+    );
+
+  }else{
+
+    const novaPublicacao = await addDoc(
+      collection(db,"publicacoes"),
+      copiaPublica
+    );
+
+    idPublico = novaPublicacao.id;
+  }
+
+  await updateDoc(referenciaPrivada,{
+    publicId:idPublico,
+    status:"publicado",
+    updatedAt:serverTimestamp()
+  });
+
+  return idPublico;
+}
+
+/* GRAVAR RASCUNHO OU PUBLICAR */
+
+window.gravar = async status => {
+  if(!usuario) return;
+
+  try{
+    avisar("Salvando conteúdo...");
+
+    const id = await salvarOriginal(status);
+
+    if(status==="publicado"){
+
+      await publicarOriginal(id);
+
+      avisar("Conteúdo salvo e publicado no portal.");
+
+    }else{
+
+      avisar(
+        "Rascunho salvo no painel. A publicação pública anterior não foi alterada."
+      );
+    }
+
+    await carregarAdmin();
+
+    if(status==="publicado"){
+      await carregarPublicacoes();
+    }
+
+  }catch(erro){
+    console.error(erro);
+
+    avisar("Erro: " + (erro.message || "não foi possível salvar."));
+  }
+};
+
+/* PREPARAR PUBLICAÇÃO */
+
+window.publicarMateria = async id => {
+  try{
+    const item = documentosAdmin.find(d=>d.id===id);
+
+    if(!item) return;
+
+    $("docId").value = id;
+    $("publicId").value = item.publicId || "";
+
+    window.editarMateria(id);
+
+    avisar(
+      "Confira o conteúdo no editor e clique em PUBLICAR para confirmar."
+    );
+
+    window.scrollTo(0,0);
+
+  }catch(erro){
+    console.error(erro);
+
+    avisar("Não foi possível preparar a publicação.");
+  }
+};
+
+/* RETIRAR PUBLICAÇÃO SEM APAGAR ORIGINAL */
+
+window.retirarMateria = async id => {
+  if(!confirm(
+    "Retirar esta matéria do portal público? O conteúdo original continuará salvo no painel."
+  )){
+    return;
+  }
+
+  try{
+    const referenciaPrivada = caminhoDocumento(id);
+
+    const snapshot = await getDoc(referenciaPrivada);
+
+    if(!snapshot.exists()){
+      throw new Error("Original não encontrado.");
+    }
+
+    const original = snapshot.data();
+
+    if(original.publicId){
+
+      await updateDoc(
+        doc(db,"publicacoes",original.publicId),
+        {
+          status:"retirado",
+          updatedAt:serverTimestamp()
+        }
+      );
+    }
+
+    await updateDoc(referenciaPrivada,{
+      status:"retirado",
+      updatedAt:serverTimestamp()
+    });
+
+    avisar("Matéria retirada do portal. O original continua salvo.");
+
+    await carregarAdmin();
+    await carregarPublicacoes();
+
+  }catch(erro){
+    console.error(erro);
+
+    avisar("Não foi possível retirar a matéria: " + erro.message);
+  }
+};
+
+/* EXCLUIR ORIGINAL E PUBLICAÇÃO PÚBLICA */
+
+window.excluirMateria = async id => {
+
+  if(!usuario || usuario.uid !== ADMIN_UID){
+    alert("Acesso não autorizado.");
+    return;
+  }
+
+  const senha = prompt("Digite a senha para excluir:");
+
+  if(senha === null) return;
+
+  if(senha !== SENHA_EXCLUSAO){
+    alert("Senha incorreta. Exclusão cancelada.");
+    return;
+  }
+
+  const confirmar = confirm(
+    "ATENÇÃO!\n\nDeseja excluir definitivamente esta matéria do painel e do portal público?\n\nEsta ação não poderá ser desfeita."
+  );
+
+  if(!confirmar) return;
+
+  try{
+    avisar("Verificando conteúdo...");
+
+    const referenciaPrivada = caminhoDocumento(id);
+    const snapshot = await getDoc(referenciaPrivada);
+
+    if(!snapshot.exists()){
+      throw new Error("O conteúdo original não foi encontrado.");
+    }
+
+    const original = snapshot.data();
+
+    avisar("Excluindo conteúdo...");
+
+    const lote = writeBatch(db);
+
+    lote.delete(referenciaPrivada);
+
+    if(original.publicId){
+      lote.delete(doc(db,"publicacoes",original.publicId));
+    }
+
+    await lote.commit();
+
+    if($("docId").value === id){
+      window.novoDocumento();
+    }
+
+    avisar("Conteúdo excluído com sucesso.");
+
+    await carregarAdmin();
+    await carregarPublicacoes();
+
+    alert("Matéria excluída com sucesso.");
+
+  }catch(erro){
+
+    console.error("Erro ao excluir:",erro);
+
+    const mensagem =
+      "Código: " + (erro.code || "não informado") +
+      "\nDetalhe: " + (erro.message || "erro desconhecido");
+
+    avisar("ERRO AO EXCLUIR: " + mensagem);
+
+    alert("Não foi possível excluir.\n\n" + mensagem);
+  }
+};
+
+carregarPublicacoes();
+
+</script>
+</body>
+</html>
