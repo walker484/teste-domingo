@@ -1,0 +1,357 @@
+
+        <input id="summary" placeholder="Apresentação breve da matéria">
+      </div>
+
+      <div class="field">
+        <label>IMAGEM DE DESTAQUE</label>
+        <input id="imageUrl" type="url" placeholder="https:// endereço da imagem principal">
+      </div>
+
+      <div class="field">
+        <label>GALERIA DE IMAGENS</label>
+        <textarea
+          id="imageUrls"
+          class="gallery-input"
+          placeholder="Cole um endereço de imagem por linha..."
+        ></textarea>
+        <small>
+          Adicione várias imagens, uma por linha. A imagem de destaque
+          aparece separadamente e não precisa ser repetida na galeria.
+        </small>
+      </div>
+
+      <div class="field">
+        <label>CONTEÚDO COMPLETO</label>
+        <textarea id="content" placeholder="Escreva ou cole o conteúdo completo aqui..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn light" onclick="novoDocumento()">NOVO</button>
+        <button class="btn primary" onclick="gravar('rascunho')">SALVAR RASCUNHO</button>
+        <button class="btn gold" onclick="gravar('publicado')">PUBLICAR</button>
+      </div>
+
+      <div id="message"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Conteúdos salvos no painel</h2>
+      <p>Os documentos originais ficam guardados na área privada do administrador.</p>
+      <button class="btn light" onclick="carregarAdmin()">ATUALIZAR LISTA</button>
+      <div id="adminDocuments">Carregando conteúdos...</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  doc,
+  getDoc,
+  updateDoc,
+  setDoc,
+  query,
+  where,
+  serverTimestamp,
+  writeBatch
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAhE9oHrvTtgwiqbyCb5PPB44Rdz1XAoHM",
+  authDomain: "davi-walker.firebaseapp.com",
+  projectId: "davi-walker",
+  storageBucket: "davi-walker.firebasestorage.app",
+  messagingSenderId: "482744151842",
+  appId: "1:482744151842:web:12ccd94560f428e4887f7b",
+  measurementId: "G-JJ7QLS7ND3"
+};
+
+const ADMIN_UID = "fsFHBd8U3bRCNBzUl4uw4LAXN1j2";
+const SENHA_EXCLUSAO = "100";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+let usuario = null;
+let documentosAdmin = [];
+let publicacoes = [];
+let categoriaAtual = "TODAS";
+
+const $ = id => document.getElementById(id);
+
+function avisar(texto){
+  $("message").textContent = texto;
+}
+
+function caminhoPrivado(){
+  return collection(db,"usuarios",usuario.uid,"conteudos");
+}
+
+function caminhoDocumento(id){
+  return doc(db,"usuarios",usuario.uid,"conteudos",id);
+}
+
+function escapar(valor=""){
+  return String(valor).replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+/* VALIDA ENDEREÇOS DE IMAGENS */
+
+function enderecoImagem(valor=""){
+  const url=String(valor||"").trim();
+
+  try{
+    const endereco=new URL(url);
+
+    if(
+      endereco.protocol==="https:" ||
+      endereco.protocol==="http:"
+    ){
+      return endereco.href;
+    }
+  }catch(erro){}
+
+  return "";
+}
+
+/* ORGANIZA AS IMAGENS DA MATÉRIA
+   A IMAGEM DE DESTAQUE NÃO ENTRA NA GALERIA. */
+
+function listaDeImagens(item){
+  const destaque = enderecoImagem(item.imageUrl || "");
+
+  const varias = Array.isArray(item.imageUrls)
+    ? item.imageUrls
+    : [];
+
+  const imagens = varias
+    .map(url => enderecoImagem(url))
+    .filter(Boolean)
+    .filter(url => url !== destaque);
+
+  return [...new Set(imagens)];
+}
+
+/* MONTA A GALERIA GRID */
+
+function galeriaMateria(item){
+  const imagens = listaDeImagens(item);
+
+  if(!imagens.length) return "";
+
+  return `
+    <div class="article-gallery">
+      ${imagens.map((url,index)=>`
+        <img
+          src="${escapar(url)}"
+          alt="${escapar(item.title || "Imagem da matéria")} - foto ${index+1}"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        >
+      `).join("")}
+    </div>
+  `;
+}
+
+/* IMAGEM INDIVIDUAL PARA CAPA, LATERAL E CARD */
+
+function imagemMateria(item,classe){
+  const url=enderecoImagem(item.imageUrl);
+
+  if(!url)return "";
+
+  return `
+    <img
+      class="${classe}"
+      src="${escapar(url)}"
+      alt="${escapar(item.title || "Imagem da matéria")}"
+      loading="lazy"
+      onerror="this.style.display='none'"
+    >
+  `;
+}
+
+function dataPublicacao(item){
+  const data = item.publishedAt || item.updatedAt || item.createdAt;
+
+  if(data?.toDate) return data.toDate().getTime();
+  if(data?.seconds) return data.seconds * 1000;
+
+  return 0;
+}
+
+/* LOGIN E NAVEGAÇÃO */
+
+window.abrirLogin = () => {
+  $("publicView").classList.add("hidden");
+  $("adminView").classList.remove("hidden");
+  $("loginPanel").classList.toggle("hidden",!!usuario);
+  $("dashboard").classList.toggle("hidden",!usuario);
+};
+
+window.voltarPortal = () => {
+  $("adminView").classList.add("hidden");
+  $("publicView").classList.remove("hidden");
+};
+
+window.entrar = async () => {
+  $("loginMessage").textContent = "";
+
+  try{
+    const email = $("loginEmail").value.trim();
+    const senha = $("loginPassword").value;
+
+    const credencial = await signInWithEmailAndPassword(
+      auth,email,senha
+    );
+
+    if(credencial.user.uid !== ADMIN_UID){
+      await signOut(auth);
+
+      $("loginMessage").textContent =
+        "Esta conta não tem autorização administrativa.";
+
+      return;
+    }
+
+  }catch(erro){
+    $("loginMessage").textContent =
+      "Não foi possível entrar. Confira o e-mail e a senha.";
+
+    console.error(erro);
+  }
+};
+
+window.sair = async () => {
+  await signOut(auth);
+  usuario = null;
+  voltarPortal();
+};
+
+onAuthStateChanged(auth, async user => {
+  usuario = user && user.uid === ADMIN_UID ? user : null;
+
+  if(user && !usuario){
+    await signOut(auth);
+    return;
+  }
+
+  if(usuario){
+    $("loginPanel").classList.add("hidden");
+    $("dashboard").classList.remove("hidden");
+    $("adminView").classList.remove("hidden");
+    $("publicView").classList.add("hidden");
+
+    await carregarAdmin();
+
+  }else{
+    $("loginPanel").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+  }
+});
+
+/* PORTAL PÚBLICO */
+
+async function carregarPublicacoes(){
+  $("portalContent").innerHTML =
+    '<div class="empty">Carregando publicações...</div>';
+
+  try{
+    const consulta = query(
+      collection(db,"publicacoes"),
+      where("status","==","publicado")
+    );
+
+    const resultado = await getDocs(consulta);
+
+    publicacoes = resultado.docs.map(d => ({
+      id:d.id,
+      ...d.data()
+    }));
+
+    publicacoes.sort(
+      (a,b) => dataPublicacao(b)-dataPublicacao(a)
+    );
+
+    renderPortal();
+
+  }catch(erro){
+    console.error(erro);
+
+    $("portalContent").innerHTML =
+      '<div class="empty">Não foi possível carregar as matérias. Verifique as regras do Firestore.</div>';
+  }
+}
+
+/* CARDS */
+
+function cardMateria(item,classe="story"){
+  const resumo = item.summary || "";
+
+  return `
+    <article class="${classe}" onclick="abrirMateria('${item.id}')">
+      ${imagemMateria(item,"story-image")}
+      <div class="story-meta">
+        ${escapar(item.category || "MATÉRIA")}
+      </div>
+      <h3>${escapar(item.title || "Sem título")}</h3>
+      <p>${escapar(resumo)}</p>
+    </article>
+  `;
+}
+
+/* MONTA A PÁGINA INICIAL */
+
+function renderPortal(){
+  let lista = categoriaAtual === "TODAS"
+    ? publicacoes
+    : publicacoes.filter(p => p.category === categoriaAtual);
+
+  if(!lista.length){
+    $("portalContent").innerHTML =
+      '<div class="empty">Ainda não há matérias publicadas nesta área.</div>';
+
+    return;
+  }
+
+  const principal = lista[0];
+  const laterais = lista.slice(1,3);
+  const demais = lista.slice(3);
+
+  $("portalContent").innerHTML = `
+    <section class="lead-grid">
+
+      <article class="lead-main" onclick="abrirMateria('${principal.id}')">
+        <div class="kicker">
+          ${escapar(principal.category || "")}
+        </div>
+
+        ${imagemMateria(principal,"lead-image")}
+
+        <h1>${escapar(principal.title || "Sem título")}</h1>
+
+        <p>${escapar(principal.summary || "")}</p>
+      </article>
+
+      <div>
+        ${laterais.length ? laterais.map(item 
