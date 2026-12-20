@@ -64,12 +64,23 @@ header{
   letter-spacing:1px
 }
 
+
+
+
+
+  
+
 nav{
   display:flex;
   gap:30px;
-  padding:16px 5%;
+  padding:9px 5%;
   border-bottom:1px solid var(--line);
-  overflow-x:auto
+  overflow-x:auto;
+
+  position:sticky;
+  top:0;
+  z-index:1000;
+  background:#fff;
 }
 
 nav button{
@@ -77,12 +88,23 @@ nav button{
   background:none;
   font-weight:bold;
   letter-spacing:1px;
-  font-size:13px;
-  white-space:nowrap
+  font-size:12px;
+  padding:3px 0;
+  white-space:nowrap;
 }
 
 nav button:hover,
-nav button.active{color:#a47c35}
+nav button.active{
+  color:#a47c35;
+}
+
+
+
+
+
+
+
+  
 
 main{
   max-width:1250px;
