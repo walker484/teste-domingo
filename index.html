@@ -29,101 +29,129 @@ button{cursor:pointer}
 
 .topline{height:5px;background:var(--gold)}
 
+/* CABEÇALHO CONECTA ALUNOS */
 
-
-header{
-  border-bottom:1px solid var(--line);
-  padding:12px 5%;
-  background:white;
-}
-
-
-
-
-
-
-  
-  
-
-
-
-
-
-
-  
-.brand{
-  font-family:Georgia,serif;
-  font-size:clamp(30px,5vw,48px);
-  font-weight:bold;
-  letter-spacing:-2px
-}
-
-.tagline{
-  font-size:11px;
-  letter-spacing:3px;
-  color:#777;
-  margin-top:5px
-}
-
-.header-row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:20px
-}
-
-.admin-link{
-  border:1px solid #222;
-  background:white;
-  padding:10px 16px;
-  font-size:11px;
-  letter-spacing:1px
-}
-
-
-
-
-
-  
-
-nav{
-  display:flex;
-  gap:30px;
-  padding:7px 5%;
-  border-bottom:1px solid var(--line);
-  overflow-x:auto;
+.site-header{
   position:sticky;
   top:0;
   z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 5%;
   background:#fff;
+  border-bottom:1px solid var(--line);
 }
 
-nav button{
+.brand{
+  font-family:Georgia,serif;
+  font-size:clamp(23px,4vw,34px);
+  font-weight:bold;
+  letter-spacing:-1px;
+}
+
+/* BOTÃO TRÊS TRACINHOS */
+
+.menu-toggle{
+  width:44px;
+  height:42px;
+  border:1px solid var(--line);
+  background:white;
+  font-size:27px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* FUNDO ESCURO DO MENU */
+
+.menu-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.45);
+  z-index:1100;
+  opacity:0;
+  visibility:hidden;
+  transition:.3s;
+}
+
+.menu-overlay.open{
+  opacity:1;
+  visibility:visible;
+}
+
+/* MENU LATERAL */
+
+.drawer-menu{
+  position:fixed;
+  top:0;
+  right:0;
+  width:min(330px,85%);
+  height:100vh;
+  background:white;
+  z-index:1200;
+  padding:25px;
+  transform:translateX(100%);
+  transition:transform .3s ease;
+  box-shadow:-5px 0 25px rgba(0,0,0,.12);
+  overflow-y:auto;
+}
+
+.drawer-menu.open{
+  transform:translateX(0);
+}
+
+.drawer-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:25px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:20px;
+}
+
+.drawer-head strong{
+  font-family:Georgia,serif;
+  font-size:20px;
+}
+
+.drawer-close{
   border:0;
   background:none;
+  font-size:30px;
+  line-height:1;
+}
+
+.drawer-menu button.drawer-link{
+  display:block;
+  width:100%;
+  padding:17px 5px;
+  text-align:left;
+  border:0;
+  border-bottom:1px solid var(--line);
+  background:white;
+  font-size:13px;
   font-weight:bold;
   letter-spacing:1px;
+}
+
+.drawer-menu button.drawer-link:hover,
+.drawer-menu button.drawer-link.active{
+  color:var(--gold);
+}
+
+.drawer-menu button.drawer-admin{
+  margin-top:25px;
+  padding:16px;
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  border:0;
+  width:100%;
   font-size:12px;
-  padding:2px 0;
-  white-space:nowrap;
+  font-weight:bold;
+  letter-spacing:1px;
 }
-
-
-
-  
-
-nav button:hover,
-nav button.active{
-  color:#a47c35;
-}
-
-
-
-
-
-
-
-  
 
 main{
   max-width:1250px;
@@ -340,8 +368,7 @@ footer{
   margin:0
 }
 
-/* FOTO DE DESTAQUE NA LEITURA
-   PRESERVA A PROPORÇÃO ORIGINAL E NÃO CORTA */
+/* FOTO DE DESTAQUE NA LEITURA */
 
 .article-image{
   display:block;
@@ -514,7 +541,7 @@ footer{
 .status-retirado{background:#f5dddd;color:#9b2929}
 .status-pendente{background:#e5e5e5;color:#555}
 
-/* TABLET E CELULAR EM PÉ */
+/* TABLET E CELULAR */
 
 @media(max-width:750px){
   .lead-grid{grid-template-columns:1fr}
@@ -525,8 +552,6 @@ footer{
     align-items:flex-start;
     flex-direction:column
   }
-
-  nav{gap:20px}
 }
 
 @media(max-width:600px){
@@ -549,10 +574,7 @@ footer{
   .story-grid{grid-template-columns:1fr}
 }
 
-/* =========================================
-   VISUAL EDITORIAL INSPIRADO NO ABDUZEEDO
-   TELAS GRANDES
-========================================= */
+/* VISUAL EDITORIAL */
 
 .lead-image,
 .side-image,
@@ -592,24 +614,9 @@ footer{
   }
 }
 
-/* =========================================
-   CELULAR DEITADO
-========================================= */
+/* CELULAR DEITADO */
 
 @media(orientation:landscape) and (max-height:650px){
-
-  header{
-    padding:14px 4%;
-  }
-
-  .brand{
-    font-size:32px;
-  }
-
-  nav{
-    padding:12px 4%;
-  }
-
   main{
     padding:20px 4%;
   }
@@ -656,7 +663,6 @@ footer{
 /* CELULAR DEITADO COM TELA MAIS BAIXA */
 
 @media(orientation:landscape) and (max-height:450px) and (max-width:950px){
-
   .lead-grid{
     grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);
     gap:14px;
@@ -695,8 +701,6 @@ footer{
   }
 }
 
-/* GARANTE QUE AS IMAGENS NÃO ULTRAPASSEM A TELA */
-
 img{
   max-width:100%;
 }
@@ -709,23 +713,70 @@ img{
 <!-- PORTAL PÚBLICO -->
 <div id="publicView">
 
-<header>
-  <div class="header-row">
-    <div>
-      <div class="brand">MUNDO EM PALAVRAS</div>
-      <div class="tagline">INFORMAÇÃO • CONHECIMENTO • ANÁLISE</div>
-    </div>
-    <button class="admin-link" onclick="abrirLogin()">ÁREA ADMINISTRATIVA</button>
-  </div>
+<!-- CABEÇALHO CONECTA ALUNOS -->
+<header class="site-header">
+
+  <div class="brand">CONECTA ALUNOS</div>
+
+  <button
+    class="menu-toggle"
+    onclick="abrirMenu()"
+    aria-label="Abrir menu"
+  >☰</button>
+
 </header>
 
-<nav>
-  <button class="active" onclick="mostrarCategoria('TODAS',this)">INÍCIO</button>
-  <button onclick="mostrarCategoria('AGRO',this)">AGRO</button>
-  <button onclick="mostrarCategoria('REDAÇÃO',this)">REDAÇÃO</button>
-  <button onclick="mostrarCategoria('LISTAS',this)">LISTAS</button>
-  <button onclick="mostrarCategoria('MONEY',this)">MONEY</button>
-</nav>
+<!-- FUNDO ESCURO DO MENU -->
+<div
+  id="menuOverlay"
+  class="menu-overlay"
+  onclick="fecharMenu()"
+></div>
+
+<!-- MENU LATERAL -->
+<aside id="drawerMenu" class="drawer-menu">
+
+  <div class="drawer-head">
+    <strong>CONECTA ALUNOS</strong>
+
+    <button
+      class="drawer-close"
+      onclick="fecharMenu()"
+      aria-label="Fechar menu"
+    >×</button>
+  </div>
+
+  <button class="drawer-link active"
+    onclick="selecionarMenu('TODAS',this)">
+    INÍCIO
+  </button>
+
+  <button class="drawer-link"
+    onclick="selecionarMenu('AGRO',this)">
+    AGRO
+  </button>
+
+  <button class="drawer-link"
+    onclick="selecionarMenu('REDAÇÃO',this)">
+    REDAÇÃO
+  </button>
+
+  <button class="drawer-link"
+    onclick="selecionarMenu('LISTAS',this)">
+    LISTAS
+  </button>
+
+  <button class="drawer-link"
+    onclick="selecionarMenu('MONEY',this)">
+    MONEY
+  </button>
+
+  <button class="drawer-admin"
+    onclick="entrarAreaAdmin()">
+    ÁREA ADMINISTRATIVA
+  </button>
+
+</aside>
 
 <main id="homeView">
   <div class="kicker">JORNALISMO E CONHECIMENTO</div>
@@ -959,8 +1010,7 @@ function enderecoImagem(valor=""){
   return "";
 }
 
-/* ORGANIZA AS IMAGENS DA MATÉRIA
-   A IMAGEM DE DESTAQUE NÃO ENTRA NA GALERIA. */
+/* ORGANIZA AS IMAGENS DA MATÉRIA */
 
 function listaDeImagens(item){
   const destaque = enderecoImagem(item.imageUrl || "");
@@ -998,7 +1048,7 @@ function galeriaMateria(item){
   `;
 }
 
-/* IMAGEM INDIVIDUAL PARA CAPA, LATERAL E CARD */
+/* IMAGEM INDIVIDUAL */
 
 function imagemMateria(item,classe){
   const url=enderecoImagem(item.imageUrl);
@@ -1043,6 +1093,29 @@ function dataEditorial(item){
     timeZone:"America/Sao_Paulo"
   });
 }
+
+/* MENU LATERAL */
+
+window.abrirMenu = () => {
+  $("drawerMenu").classList.add("open");
+  $("menuOverlay").classList.add("open");
+};
+
+window.fecharMenu = () => {
+  $("drawerMenu").classList.remove("open");
+  $("menuOverlay").classList.remove("open");
+};
+
+window.selecionarMenu = (categoria,botao) => {
+  fecharMenu();
+
+  window.mostrarCategoria(categoria,botao);
+};
+
+window.entrarAreaAdmin = () => {
+  fecharMenu();
+  window.abrirLogin();
+};
 
 /* LOGIN E NAVEGAÇÃO */
 
@@ -1241,7 +1314,7 @@ function renderPortal(){
 window.mostrarCategoria = (categoria,botao) => {
   categoriaAtual = categoria;
 
-  document.querySelectorAll("nav button")
+  document.querySelectorAll(".drawer-link")
     .forEach(b=>b.classList.remove("active"));
 
   if(botao) botao.classList.add("active");
@@ -1262,8 +1335,6 @@ window.abrirMateria = id => {
   $("homeView").classList.add("hidden");
   $("articleView").classList.remove("hidden");
 
-  /* NÚMERO DA MATÉRIA NA ORDEM DAS PUBLICAÇÕES */
-
   const indice = publicacoes.findIndex(p=>p.id===id);
   const numero = indice >= 0
     ? String(indice+1).padStart(2,"0")
@@ -1271,11 +1342,7 @@ window.abrirMateria = id => {
 
   $("articleNumber").textContent = numero + ".";
 
-  /* TÍTULO */
-
   $("articleTitle").textContent = item.title || "";
-
-  /* CATEGORIA E DATA NA MESMA LINHA */
 
   $("articleCategory").textContent =
     item.category || "MATÉRIA";
@@ -1288,8 +1355,6 @@ window.abrirMateria = id => {
     !dataEditorial(item)
   );
 
-  /* RESUMO */
-
   $("articleSummary").textContent =
     item.summary || "";
 
@@ -1297,8 +1362,6 @@ window.abrirMateria = id => {
     "hidden",
     !item.summary
   );
-
-  /* FOTO ORIGINAL DA VITRINE, SEM CORTES */
 
   const imagem=$("articleImage");
   const url=enderecoImagem(item.imageUrl);
@@ -1312,8 +1375,6 @@ window.abrirMateria = id => {
     imagem.alt="";
     imagem.classList.add("hidden");
   }
-
-  /* GALERIA E TEXTO COMPLETO */
 
   $("articleGallery").innerHTML =
     galeriaMateria(item);
@@ -1479,9 +1540,6 @@ async function salvarOriginal(status){
   const idAtual = $("docId").value;
 
   const imagemDestaque = enderecoImagem($("imageUrl").value);
-
-  /* A GALERIA GUARDA SOMENTE AS OUTRAS FOTOS.
-     A IMAGEM DE DESTAQUE FICA SEPARADA. */
 
   const imagensGaleria = $("imageUrls").value
     .split(/\r?\n/)
